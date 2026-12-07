@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <include layout="@layout/view_feature_tabs" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Khoản vay" />
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tiền vay" />
+
+                <TextView
+                    android:id="@+id/tvAmount"
+                    style="@style/ResultValue"
+                    android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Lãi suất năm" />
+
+                <TextView
+                    android:id="@+id/tvRate"
+                    style="@style/ResultValue"
+                    android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Kỳ hạn" />
+
+                <TextView
+                    android:id="@+id/tvYears"
+                    style="@style/ResultValue"
+                    android:text="—" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="16dp"
+                android:text="Kết quả" />
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Trả hằng tháng" />
+
+                <TextView
+                    android:id="@+id/tvMonthly"
+                    style="@style/ResultValue"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="17sp"
+                    android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tổng tiền phải trả" />
+
+                <TextView
+                    android:id="@+id/tvTotalPayment"
+                    style="@style/ResultValue"
+                    android:text="—" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tổng tiền lãi" />
+
+                <TextView
+                    android:id="@+id/tvTotalInterest"
+                    style="@style/ResultValue"
+                    android:text="—" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnEdit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Chỉnh sửa khoản vay" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

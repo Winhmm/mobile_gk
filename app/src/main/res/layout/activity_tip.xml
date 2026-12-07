@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_toolbar" />
+
+    <include layout="@layout/view_feature_tabs" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Thông tin hóa đơn" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilBill"
+                style="@style/InputBox"
+                android:hint="Tiền hóa đơn B (≥ 0)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtBill"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilDiscount"
+                style="@style/InputBox"
+                android:hint="Giảm giá d (%) — từ 0 đến 100">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtDiscount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilTip"
+                style="@style/InputBox"
+                android:hint="Tiền tip t (%) — từ 0 đến 100">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtTip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPeople"
+                style="@style/InputBox"
+                android:hint="Số người k — số nguyên từ 1 đến 20">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtPeople"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/tvTipError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Dữ liệu chưa hợp lệ, kết quả chưa được tính."
+                android:textColor="@color/error_red"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Kết quả" />
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tiền giảm giá" />
+
+                <TextView
+                    android:id="@+id/tvDiscountAmount"
+                    style="@style/ResultValue"
+                    android:text="0.00" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tiền sau giảm giá" />
+
+                <TextView
+                    android:id="@+id/tvAfterDiscount"
+                    style="@style/ResultValue"
+                    android:text="0.00" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tiền tip" />
+
+                <TextView
+                    android:id="@+id/tvTipAmount"
+                    style="@style/ResultValue"
+                    android:text="0.00" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tổng thanh toán" />
+
+                <TextView
+                    android:id="@+id/tvTotal"
+                    style="@style/ResultValue"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="17sp"
+                    android:text="0.00" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ResultRow">
+
+                <TextView
+                    style="@style/ResultLabel"
+                    android:text="Tiền mỗi người" />
+
+                <TextView
+                    android:id="@+id/tvPerPerson"
+                    style="@style/ResultValue"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="17sp"
+                    android:text="0.00" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnReset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Đặt lại" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

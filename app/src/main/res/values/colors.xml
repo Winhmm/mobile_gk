@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary_blue">#FF000000</color>
+    <color name="primary_blue_light">#FFEEEEEE</color>
+    <color name="text_secondary">#FF616161</color>
+    <color name="error_red">#FFD32F2F</color>
+    <color name="caro_x">#FFD32F2F</color>
+    <color name="caro_o">#FF1976D2</color>
+    <color name="caro_grid">#FF37474F</color>
+    <color name="caro_cell">#FFFFFFFF</color>
+    <color name="caro_cell_disabled">#FFF5F5F5</color>
+    <color name="caro_win">#FFFFF59D</color>
+</resources>
